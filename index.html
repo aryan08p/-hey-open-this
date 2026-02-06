@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Dugu ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Falling animation */
+  .fall {
+    position: absolute;
+    top: -50px;
+    animation: fall linear infinite;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  .container {
+    text-align: center;
+    z-index: 2;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    background: #e63946;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  .card {
+    display: none;
+    margin-top: 25px;
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: pop 0.8s ease forwards;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  img {
+    width: 180px;
+  }
+
+  h1 {
+    color: #e63946;
+    margin-top: 20px;
+  }
+
+  p {
+    color: #555;
+    font-size: 16px;
+  }
+
+  audio {
+    width: 100%;
+    margin-top: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <button onclick="startLove()">Click Me 💌</button>
+
+  <div class="card" id="card">
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+    <h1>Happy Rose Day Dugu 🌹❤️</h1>
+    <p> You are the best part of my life. Don't everchange urself stay same❤️</p>
+    <h2>I LOVE YOU Sweetu ❤️❤️ </h2>
+
+  
+    <br><br>
+    <button onclick="playSong()">▶️ Play Our Song</button>
+  </div>
+</div>
+
+<script>
+  function startLove() {
+    document.getElementById("card").style.display = "block";
+    heavyAnimation();
+  }
+
+  function playSong() {
+    window.open(
+      "https://www.youtube.com/watch?v=6NAGAEYFzjI&t=115s",
+      "_blank"
+    );
+  }
+
+  function heavyAnimation() {
+    setInterval(() => {
+      for (let i = 0; i < 6; i++) {
+        let el = document.createElement("div");
+        el.className = "fall";
+        el.innerHTML = Math.random() > 0.5 ? "🌹" : "❤️";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (20 + Math.random() * 25) + "px";
+        el.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 9000);
+      }
+    }, 400);
+  }
+</script>
+
+</body>
+</html>
